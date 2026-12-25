@@ -1,4 +1,10 @@
 // Method Overloading and Constructor Overloading in Typescript
+/*
+- Constructor overloading: Multiple constructor signatures with one implementation
+  to support different ways of initializing an object/instance.
+- Method overloading: Multiple signatures for one method name with one implementation
+  to support different argument types.
+*/
 
 
 class Calculator
@@ -8,6 +14,7 @@ class Calculator
     constructor();  // default constructor
     constructor(a:number, b:number) // Parametrized constructor
 
+    // Single implementation signature (not directly exposed as a separate overload)
     constructor(a?:number, b?:number)
     {
         if(a!==undefined && b!==undefined)
@@ -25,6 +32,7 @@ class Calculator
     add(a:number, b:number):number;
     add(a:number, b:number, c:number):number;
 
+    // Single implementation signature handling optional 3rd argument
     add(a:number, b:number, c?:number):number
     {
         if(c!==undefined)
